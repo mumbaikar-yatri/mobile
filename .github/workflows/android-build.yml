@@ -1,0 +1,68 @@
+name: Build Android APK
+
+# Builds a debug APK on every push to main (and on demand) so the app can be
+# tested on a real device without installing Android Studio/the Android SDK
+# locally. capacitor.config.json's webDir ("../pwa") is a sibling checkout
+# of the separate pwa repo - both are checked out side by side below to
+# mirror that local layout.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout mobile (this repo)
+        uses: actions/checkout@v4
+        with:
+          path: mobile
+
+      - name: Checkout pwa (web app Capacitor wraps)
+        uses: actions/checkout@v4
+        with:
+          repository: mumbaikar-yatri/mumbaikar-yatri.github.io
+          path: pwa
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Install npm dependencies
+        working-directory: mobile
+        run: npm ci
+
+      - name: Sync Capacitor web assets into android/
+        working-directory: mobile
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: mobile/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mumbaikar-yatri-debug-apk
+          path: mobile/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

@@ -48,6 +48,22 @@ npx cap open ios      # opens Xcode (macOS only)
 Re-run `npx cap sync` any time you change anything under `../pwa` - it is
 not auto-watched.
 
+## Getting a debug APK without installing Android Studio
+
+`.github/workflows/android-build.yml` builds a debug APK on every push to
+`main` (and via "Run workflow" on the Actions tab for any branch). It
+checks out this repo and the `pwa` repo side by side (matching
+`capacitor.config.json`'s `../pwa` webDir), runs `npx cap sync android`,
+then `./gradlew assembleDebug`. Download the result from the workflow
+run's **Artifacts** section (`mumbaikar-yatri-debug-apk`), transfer the
+`.apk` to an Android phone, and install it directly (enable "install from
+unknown sources" if prompted) - no SDK or Android Studio needed just to
+test it.
+
+This only produces an unsigned debug build for sideloading - publishing
+to the Play Console (once you're ready) needs a separate signed release
+build, which is a later step once the debug APK has been tested.
+
 ## What I deliberately did NOT change, and why
 
 - **Language/favorites/recent-searches/disclaimer storage stays on
