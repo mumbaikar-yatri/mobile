@@ -1,0 +1,31 @@
+{
+  "name": "mumbaikar-yatri-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor native wrapper for the Mumbaikar Yatri web app (../pwa). webDir points at ../pwa directly - there is no bundler and no separate build step, so editing ../pwa/app.js and running npx cap sync is the whole workflow.",
+  "scripts": {
+    "sync": "npx cap sync",
+    "open:android": "npx cap open android",
+    "open:ios": "npx cap open ios",
+    "run:android": "npx cap run android",
+    "run:ios": "npx cap run ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/ios": "^9.1.1",
+    "@capacitor/status-bar": "^9.0.2",
+    "@capacitor/splash-screen": "^9.0.2",
+    "@capacitor/screen-orientation": "^9.0.2",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/motion": "^9.0.2",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor-community/background-geolocation": "^2.0.0",
+    "@capacitor-mlkit/barcode-scanning": "^8.2.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1"
+  }
+}

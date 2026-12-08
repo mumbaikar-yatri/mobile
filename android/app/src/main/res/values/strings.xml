@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Mumbaikar Yatri</string>
+    <string name="title_activity_main">Mumbaikar Yatri</string>
+    <string name="package_name">com.mumbaikaryatri.app</string>
+    <string name="custom_url_scheme">com.mumbaikaryatri.app</string>
+</resources>
