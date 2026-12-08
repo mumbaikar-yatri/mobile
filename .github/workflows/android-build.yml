@@ -33,7 +33,7 @@ jobs:
           java-version: "21"
           cache: gradle
 
-      - name: Accept Android SDK licenses & install platform 37
+      - name: Accept Android SDK licenses & install platform 36
         # Uses the Android SDK already preinstalled on the runner image
         # (confirmed at /usr/local/lib/android/sdk) rather than a
         # third-party setup action - android-actions/setup-android@v3
@@ -41,10 +41,13 @@ jobs:
         # it away, and downloaded a bare one with zero licenses accepted,
         # which then needed 7 unrelated license agreements (Google TV,
         # Android XR, ARM...) accepted from scratch and failed the job.
+        # Platform 36 (not 37) because API 37 isn't published in Google's
+        # SDK repository yet - android/variables.gradle's compileSdk was
+        # fixed to 36 for the same reason.
         run: |
           SDKMANAGER="${ANDROID_HOME:-/usr/local/lib/android/sdk}/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses || true
-          "$SDKMANAGER" --install "platforms;android-37"
+          "$SDKMANAGER" --install "platforms;android-36"
 
       - name: Set up Node
         uses: actions/setup-node@v4
